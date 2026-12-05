@@ -27,6 +27,15 @@ The second call should render `/echo`; the routing param is only a platform
 carrier (`x-now-route-matches`) and is not client input the function should
 trust from the request URL.
 
+## Verify
+
+```sh
+npm run verify
+```
+
+Builds the app, boots the emitted `__fallback.func` and asserts the three
+cases above; exits non-zero if any of them changes.
+
 ## Versions
 
 - nitropack 2.14.0
