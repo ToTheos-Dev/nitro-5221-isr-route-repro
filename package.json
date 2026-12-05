@@ -1,0 +1,12 @@
+{
+  "name": "nitro-5221-isr-route-repro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nitro build --preset vercel",
+    "start": "node repro.mjs"
+  },
+  "dependencies": {
+    "nitropack": "2.14.0"
+  }
+}
