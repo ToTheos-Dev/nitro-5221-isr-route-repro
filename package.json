@@ -5,7 +5,8 @@
   "scripts": {
     "build": "nitro build --preset vercel",
     "start": "node repro.mjs",
-    "verify": "npm run build && node verify.mjs"
+    "verify": "npm run build && node verify.mjs",
+    "check:preview": "node check-preview.mjs"
   },
   "dependencies": {
     "nitropack": "2.14.0"
