@@ -49,7 +49,6 @@ const plain2 = await get("/echo");
 line("GET /echo (after the crafted request)", plain2);
 
 console.log("\n# ISR cache key: did the crafted render land under /echo?");
-line("GET /echo again", plain2);
 const sawCache = Boolean(plain1.cache || crafted.cache || plain2.cache);
 if (plain2.route === "admin") {
   console.log("  -> /echo now serves the crafted route: the cache key ignores __isr_route");
@@ -70,7 +69,11 @@ line("GET /admin + x-now-route-matches: __isr_route=/echo", headerRes);
 console.log("\n# summary");
 console.log(
   `  query carrier: ${
-    crafted.route === "admin" ? "SURVIVES (client value reaches the render)" : "IGNORED"
+    crafted.route === "admin"
+      ? "SURVIVES (client value reaches the render)"
+      : crafted.cache === "HIT"
+        ? "INCONCLUSIVE (crafted request served from the ISR cache)"
+        : "IGNORED"
   }`
 );
 console.log(
